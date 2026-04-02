@@ -110,7 +110,12 @@ def render_synthesis_tab(settings: dict) -> None:
             pct = current / total
             progress_bar.progress(pct, text=f"Сегмент {current}/{total}")
             status_text.caption(f"🗣️ «{text}»")
-            emo = segments[seg_from + current - 1].get("emotion", "neutral")
+            # Исправлена индексация: используем selected_segs вместо segments
+            seg_idx = current - 1
+            if 0 <= seg_idx < len(selected_segs):
+                emo = selected_segs[seg_idx].get("emotion", "neutral")
+            else:
+                emo = "neutral"
             emoji = EMOTION_EMOJI.get(emo, "😐")
             emo_ru = EMOTION_RU.get(emo, emo)
             emotion_badge.info(f"{emoji} {emo_ru}")

@@ -21,7 +21,7 @@ import numpy as np
 
 from .config import (
     AUDIO_DIR, SENTENCE_PAUSE_MS, PARAGRAPH_PAUSE_MS,
-    PYDUB_AVAILABLE, DEFAULT_LANGUAGE,
+    PYDUB_AVAILABLE, FFMPEG_AVAILABLE, DEFAULT_LANGUAGE,
 )
 from .tts_engine import synthesize_to_array, get_sample_rate, is_model_loaded
 from .emotion_detector import detect_emotion
@@ -168,7 +168,10 @@ def save_wav(audio: np.ndarray, sample_rate: int, path: str) -> bool:
 def save_mp3(audio: np.ndarray, sample_rate: int, path: str, bitrate: str = "192k") -> bool:
     """Конвертирует WAV → MP3 через pydub (требует ffmpeg)."""
     if not PYDUB_AVAILABLE:
-        print("[AUDIO] pydub недоступен. pip install pydub + установите ffmpeg")
+        print("[AUDIO] pydub недоступен. pip install pydub")
+        return False
+    if not FFMPEG_AVAILABLE:
+        print("[AUDIO] ffmpeg недоступен. Установите: https://ffmpeg.org/download.html")
         return False
     try:
         from pydub import AudioSegment

@@ -9,3 +9,4 @@ sentencepiece>=0.1.99
 numpy>=1.24.0
 scipy>=1.11.0
 soundfile>=0.12.1
+python-docx>=0.8.11

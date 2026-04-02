@@ -7,6 +7,7 @@ import streamlit as st
 from Logic.config import (
     DEFAULT_LANGUAGE, VOICE_DIR,
     SENTENCE_PAUSE_MS, PARAGRAPH_PAUSE_MS,
+    FFMPEG_AVAILABLE,
 )
 from Logic.tts_engine import (
     load_model, is_model_loaded, unload_model,
@@ -165,7 +166,10 @@ def render_sidebar() -> dict:
             horizontal=True,
         )
         if export_format == "mp3":
-            st.caption("⚠️ Требует ffmpeg. Установите: https://ffmpeg.org/download.html")
+            if FFMPEG_AVAILABLE:
+                st.success("✅ ffmpeg найден")
+            else:
+                st.error("❌ ffmpeg не найден. Установите: https://ffmpeg.org/download.html")
 
         return {
             "speaker_wav":        speaker_wav_path,

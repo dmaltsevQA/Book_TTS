@@ -55,3 +55,11 @@ try:
     NLTK_AVAILABLE = True
 except ImportError:
     pass
+
+FFMPEG_AVAILABLE = False
+try:
+    import subprocess
+    subprocess.run(["ffmpeg", "-version"], capture_output=True, check=True)
+    FFMPEG_AVAILABLE = True
+except (FileNotFoundError, subprocess.CalledProcessError):
+    pass
